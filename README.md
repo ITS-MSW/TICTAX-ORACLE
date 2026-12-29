@@ -36,4 +36,4 @@ Connexion : `localhost:1521/XEPDB1`.
 - `docs/` : spécification courte et guide Windows
 - `AGENTS.md` : consignes pour un agent de code
 
-Voir `docs/setup-windows.md` pour le détail.
+Voir `docs/setup-windows.md` pour le détail. Prompt agent Windows : [PROMPT.md](PROMPT.md).
