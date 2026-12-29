@@ -1,16 +1,15 @@
 import { redirect } from "next/navigation";
-import { ajouterTransaction } from "@/app/actions";
+import { TransactionForm } from "@/components/transaction-form";
 import {
   Alert,
-  Button,
   Card,
-  Field,
-  Input,
-  Select,
+  Empty,
   Table,
   Td,
   Th,
+  TypeBadge,
 } from "@/components/ui";
+import { formatMad } from "@/lib/format";
 import { messageErreur, withDb } from "@/lib/oracle";
 import { droits } from "@/lib/roles";
 import { getSession } from "@/lib/session";
@@ -80,48 +79,14 @@ export default async function TransactionsPage({
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <h1 className="text-lg font-medium">Transactions</h1>
       {(erreur || lectureErreur) && <Alert>{erreur || lectureErreur}</Alert>}
       {ok && <Alert tone="ok">{ok}</Alert>}
       {d.peutSaisir ? (
         <Card>
-          <h2 className="mb-3 font-medium">Nouvelle transaction</h2>
-          <form action={ajouterTransaction} className="grid gap-3 sm:grid-cols-2">
-            <Field label="Compte">
-              <Select name="compte" required>
-                {comptes.map((c) => (
-                  <option key={c.ID} value={c.ID}>
-                    {c.NOM}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field label="Catégorie">
-              <Select name="categorie" required>
-                {categories.map((c) => (
-                  <option key={c.ID} value={c.ID}>
-                    {c.NOM} ({c.TYPE})
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field label="Montant">
-              <Input name="montant" type="number" step="0.01" required />
-            </Field>
-            <Field label="Type">
-              <Select name="type_op" defaultValue="DEPENSE">
-                <option>DEPENSE</option>
-                <option>REVENU</option>
-              </Select>
-            </Field>
-            <Field label="Description">
-              <Input name="description" />
-            </Field>
-            <div className="flex items-end">
-              <Button type="submit">Ajouter</Button>
-            </div>
-          </form>
+          <h2 className="mb-4 font-medium">Nouvelle transaction</h2>
+          <TransactionForm comptes={comptes} categories={categories} />
         </Card>
       ) : (
         <p className="text-sm text-muted-foreground">
@@ -129,36 +94,51 @@ export default async function TransactionsPage({
         </p>
       )}
       <Card className="p-0">
-        <Table>
-          <thead>
-            <tr>
-              <Th>N°</Th>
-              <Th>Date</Th>
-              <Th>Compte</Th>
-              <Th>Catégorie</Th>
-              <Th>Type</Th>
-              <Th>Montant</Th>
-              <Th>Description</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {transactions.map((t) => (
-              <tr key={t.ID_TRANSACTION}>
-                <Td>{t.ID_TRANSACTION}</Td>
-                <Td>
-                  {t.DATE_OP
-                    ? new Date(t.DATE_OP).toLocaleDateString("fr-FR")
-                    : ""}
-                </Td>
-                <Td>{t.NOM_COMPTE}</Td>
-                <Td>{t.NOM_CATEGORIE}</Td>
-                <Td>{t.TYPE_OP}</Td>
-                <Td>{t.MONTANT}</Td>
-                <Td>{t.DESCRIPTION}</Td>
+        {transactions.length === 0 && !lectureErreur ? (
+          <Empty>Aucune transaction pour le moment.</Empty>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <Th>N°</Th>
+                <Th>Date</Th>
+                <Th>Compte</Th>
+                <Th>Catégorie</Th>
+                <Th>Type</Th>
+                <Th className="text-right">Montant</Th>
+                <Th>Description</Th>
               </tr>
-            ))}
-          </tbody>
-        </Table>
+            </thead>
+            <tbody>
+              {transactions.map((t) => (
+                <tr key={t.ID_TRANSACTION}>
+                  <Td>{t.ID_TRANSACTION}</Td>
+                  <Td>
+                    {t.DATE_OP
+                      ? new Date(t.DATE_OP).toLocaleDateString("fr-FR")
+                      : ""}
+                  </Td>
+                  <Td>{t.NOM_COMPTE}</Td>
+                  <Td>{t.NOM_CATEGORIE}</Td>
+                  <Td>
+                    <TypeBadge type={t.TYPE_OP} />
+                  </Td>
+                  <Td
+                    className={
+                      t.TYPE_OP === "REVENU"
+                        ? "text-right tabular-nums text-success-foreground"
+                        : "text-right tabular-nums text-destructive-foreground"
+                    }
+                  >
+                    {t.TYPE_OP === "REVENU" ? "+" : "−"}
+                    {formatMad(t.MONTANT)}
+                  </Td>
+                  <Td>{t.DESCRIPTION}</Td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
       </Card>
     </div>
   );

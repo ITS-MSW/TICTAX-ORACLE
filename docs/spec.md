@@ -4,11 +4,11 @@ Application web locale au-dessus du projet Oracle 21c XE. L'utilisateur se conne
 
 ## Écrans
 
-- **Connexion** : utilisateur + mot de passe Oracle
-- **Comptes** : liste et soldes (`get_solde_compte`). Création via `ajouter_compte` si le compte a le droit.
-- **Transactions** : liste. Ajout via `ajouter_transaction` pour USER_SAISIE, USER_GESTION, TICTAX_ADMIN.
-- **Budgets** : liste, dépenses du mois (`get_total_depenses_mois`). Création via `definir_budget` pour USER_GESTION et TICTAX_ADMIN.
-- **Audit** : lecture de `AUDIT_DONNEES` pour USER_GESTION et TICTAX_ADMIN.
+- **Connexion** : utilisateur + mot de passe Oracle. Un compte de démonstration remplit le formulaire.
+- **Comptes** : liste, soldes (`get_solde_compte`) et total. Création via `ajouter_compte` si le compte a le droit.
+- **Transactions** : liste. Ajout via `ajouter_transaction` pour USER_SAISIE, USER_GESTION, TICTAX_ADMIN. Le type d'opération suit la catégorie choisie.
+- **Budgets** : liste, dépenses du mois (`get_total_depenses_mois`) et barre d'utilisation. Création via `definir_budget` pour USER_GESTION et TICTAX_ADMIN.
+- **Audit** : lecture de `AUDIT_DONNEES` pour USER_GESTION et TICTAX_ADMIN. TICTAX_ADMIN voit aussi `AUDIT_STRUCTURE`.
 
 Les erreurs Oracle (ex. `ORA-20002`, `ORA-01031`) sont affichées telles quelles.
 

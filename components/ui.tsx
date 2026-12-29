@@ -125,8 +125,31 @@ export function Th({ className, ...props }: React.ComponentProps<"th">) {
 export function Td({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
-      className={cn("whitespace-nowrap border-b px-3 py-2", className)}
+      className={cn("whitespace-nowrap border-b px-3 py-2.5", className)}
       {...props}
     />
+  );
+}
+
+export function Empty({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="px-4 py-8 text-center text-sm text-muted-foreground">
+      {children}
+    </p>
+  );
+}
+
+export function TypeBadge({ type }: { type: string }) {
+  const revenu = type === "REVENU";
+  return (
+    <span
+      className={
+        revenu
+          ? "rounded-md bg-success/10 px-2 py-0.5 text-xs font-medium text-success-foreground"
+          : "rounded-md bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive-foreground"
+      }
+    >
+      {type === "REVENU" ? "Revenu" : type === "DEPENSE" ? "Dépense" : type}
+    </span>
   );
 }
