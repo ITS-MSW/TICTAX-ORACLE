@@ -19,6 +19,11 @@
 /* UI SDK declares its cascade layer first, so everything below wins. */
 @import "tailwindcss";
 
+:root {
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ */
