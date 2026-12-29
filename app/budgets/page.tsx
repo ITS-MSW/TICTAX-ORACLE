@@ -4,6 +4,7 @@ import {
   Alert,
   Button,
   Card,
+  Empty,
   Field,
   Input,
   Select,
@@ -11,6 +12,7 @@ import {
   Td,
   Th,
 } from "@/components/ui";
+import { formatMad } from "@/lib/format";
 import { messageErreur, withDb } from "@/lib/oracle";
 import { droits } from "@/lib/roles";
 import { getSession } from "@/lib/session";
@@ -36,6 +38,7 @@ export default async function BudgetsPage({
   if (!session) redirect("/login");
   const { erreur, ok } = await searchParams;
   const d = droits(session.user);
+  const maintenant = new Date();
 
   let budgets: Budget[] = [];
   let categories: Categorie[] = [];
@@ -69,38 +72,75 @@ export default async function BudgetsPage({
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <h1 className="text-lg font-medium">Budgets</h1>
       {(erreur || lectureErreur) && <Alert>{erreur || lectureErreur}</Alert>}
       {ok && <Alert tone="ok">{ok}</Alert>}
       <Card className="p-0">
-        <Table>
-          <thead>
-            <tr>
-              <Th>Catégorie</Th>
-              <Th>Mois</Th>
-              <Th>Année</Th>
-              <Th>Maximum</Th>
-              <Th>Dépenses</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {budgets.map((b) => (
-              <tr key={b.ID_BUDGET}>
-                <Td>{b.NOM_CATEGORIE}</Td>
-                <Td>{b.MOIS}</Td>
-                <Td>{b.ANNEE}</Td>
-                <Td>{b.MONTANT_MAX}</Td>
-                <Td>{b.DEPENSES}</Td>
+        {budgets.length === 0 && !lectureErreur ? (
+          <Empty>Aucun budget pour le moment.</Empty>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <Th>Catégorie</Th>
+                <Th>Période</Th>
+                <Th className="text-right">Maximum</Th>
+                <Th className="text-right">Dépenses</Th>
+                <Th>Utilisation</Th>
               </tr>
-            ))}
-          </tbody>
-        </Table>
+            </thead>
+            <tbody>
+              {budgets.map((b) => {
+                const ratio = b.MONTANT_MAX > 0 ? b.DEPENSES / b.MONTANT_MAX : 0;
+                const pct = Math.min(100, Math.round(ratio * 100));
+                const depasse = b.DEPENSES > b.MONTANT_MAX;
+                return (
+                  <tr key={b.ID_BUDGET}>
+                    <Td>{b.NOM_CATEGORIE}</Td>
+                    <Td>
+                      {String(b.MOIS).padStart(2, "0")}/{b.ANNEE}
+                    </Td>
+                    <Td className="text-right tabular-nums">
+                      {formatMad(b.MONTANT_MAX)}
+                    </Td>
+                    <Td className="text-right tabular-nums">
+                      {formatMad(b.DEPENSES)}
+                    </Td>
+                    <Td>
+                      <div className="flex min-w-40 flex-col gap-1">
+                        <div className="h-2 overflow-hidden rounded-full bg-muted">
+                          <div
+                            className={
+                              depasse
+                                ? "h-full bg-destructive"
+                                : "h-full bg-primary"
+                            }
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                        <span
+                          className={
+                            depasse
+                              ? "text-xs text-destructive-foreground"
+                              : "text-xs text-muted-foreground"
+                          }
+                        >
+                          {depasse ? "Budget dépassé" : `${pct} %`}
+                        </span>
+                      </div>
+                    </Td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </Table>
+        )}
       </Card>
       {d.peutGerer ? (
         <Card>
-          <h2 className="mb-3 font-medium">Définir un budget</h2>
-          <form action={definirBudget} className="grid gap-3 sm:grid-cols-5">
+          <h2 className="mb-4 font-medium">Définir un budget</h2>
+          <form action={definirBudget} className="grid gap-4 sm:grid-cols-5">
             <Field label="Catégorie">
               <Select name="categorie" required>
                 {categories.map((c) => (
@@ -111,10 +151,20 @@ export default async function BudgetsPage({
               </Select>
             </Field>
             <Field label="Mois">
-              <Input name="mois" type="number" min={1} max={12} defaultValue={12} />
+              <Input
+                name="mois"
+                type="number"
+                min={1}
+                max={12}
+                defaultValue={maintenant.getMonth() + 1}
+              />
             </Field>
             <Field label="Année">
-              <Input name="annee" type="number" defaultValue={2026} />
+              <Input
+                name="annee"
+                type="number"
+                defaultValue={maintenant.getFullYear()}
+              />
             </Field>
             <Field label="Montant max">
               <Input name="montant" type="number" step="0.01" required />

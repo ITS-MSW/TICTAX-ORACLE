@@ -4,6 +4,7 @@ import {
   Alert,
   Button,
   Card,
+  Empty,
   Field,
   Input,
   Select,
@@ -11,6 +12,7 @@ import {
   Td,
   Th,
 } from "@/components/ui";
+import { formatMad, libelle } from "@/lib/format";
 import { messageErreur, withDb } from "@/lib/oracle";
 import { droits } from "@/lib/roles";
 import { getSession } from "@/lib/session";
@@ -54,45 +56,58 @@ export default async function ComptesPage({
     lectureErreur = messageErreur(err);
   }
 
+  const total = comptes.reduce((s, c) => s + Number(c.SOLDE), 0);
+
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-lg font-medium">Comptes</h1>
+    <div className="flex flex-col gap-6">
+      <div className="flex items-end justify-between gap-4">
+        <h1 className="text-lg font-medium">Comptes</h1>
+        {comptes.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            Total : <span className="font-medium text-foreground">{formatMad(total)}</span>
+          </p>
+        )}
+      </div>
       {(erreur || lectureErreur) && <Alert>{erreur || lectureErreur}</Alert>}
       {ok && <Alert tone="ok">{ok}</Alert>}
       <Card className="p-0">
-        <Table>
-          <thead>
-            <tr>
-              <Th>N°</Th>
-              <Th>Nom</Th>
-              <Th>Type</Th>
-              <Th>Solde (MAD)</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {comptes.map((c) => (
-              <tr key={c.ID_COMPTE}>
-                <Td>{c.ID_COMPTE}</Td>
-                <Td>{c.NOM_COMPTE}</Td>
-                <Td>{c.TYPE_COMPTE}</Td>
-                <Td>{c.SOLDE}</Td>
+        {comptes.length === 0 && !lectureErreur ? (
+          <Empty>Aucun compte pour le moment.</Empty>
+        ) : (
+          <Table>
+            <thead>
+              <tr>
+                <Th>N°</Th>
+                <Th>Nom</Th>
+                <Th>Type</Th>
+                <Th className="text-right">Solde</Th>
               </tr>
-            ))}
-          </tbody>
-        </Table>
+            </thead>
+            <tbody>
+              {comptes.map((c) => (
+                <tr key={c.ID_COMPTE}>
+                  <Td>{c.ID_COMPTE}</Td>
+                  <Td>{c.NOM_COMPTE}</Td>
+                  <Td>{libelle(c.TYPE_COMPTE)}</Td>
+                  <Td className="text-right tabular-nums">{formatMad(c.SOLDE)}</Td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
+        )}
       </Card>
       {d.peutGerer ? (
         <Card>
-          <h2 className="mb-3 font-medium">Nouveau compte</h2>
-          <form action={ajouterCompte} className="grid gap-3 sm:grid-cols-4">
+          <h2 className="mb-4 font-medium">Nouveau compte</h2>
+          <form action={ajouterCompte} className="grid gap-4 sm:grid-cols-4">
             <Field label="Nom">
               <Input name="nom" required />
             </Field>
             <Field label="Type">
               <Select name="type_compte" defaultValue="COURANT">
-                <option>COURANT</option>
-                <option>EPARGNE</option>
-                <option>ESPECES</option>
+                <option value="COURANT">Courant</option>
+                <option value="EPARGNE">Épargne</option>
+                <option value="ESPECES">Espèces</option>
               </Select>
             </Field>
             <Field label="Solde initial">

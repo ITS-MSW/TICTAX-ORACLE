@@ -41,15 +41,24 @@ export async function ajouterTransaction(formData: FormData) {
   const session = await sessionOuLogin();
   try {
     await withDb(session.user, session.password, async (conn) => {
+      const categorie = Number(formData.get("categorie"));
+      const cat = await conn.execute<{ TYPE_CATEGORIE: string }>(
+        "SELECT type_categorie FROM categories WHERE id_categorie = :id",
+        { id: categorie },
+      );
+      const type_op = cat.rows?.[0]?.TYPE_CATEGORIE;
+      if (!type_op) {
+        throw new Error("ORA-20004: Catégorie inconnue : " + categorie);
+      }
       await conn.execute(
         `BEGIN
            pkg_tictax.ajouter_transaction(:compte, :categorie, :montant, :type_op, :description);
          END;`,
         {
           compte: Number(formData.get("compte")),
-          categorie: Number(formData.get("categorie")),
+          categorie,
           montant: Number(formData.get("montant")),
-          type_op: String(formData.get("type_op")),
+          type_op,
           description: String(formData.get("description") || ""),
         },
       );
