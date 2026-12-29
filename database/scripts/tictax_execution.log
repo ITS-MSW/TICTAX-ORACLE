@@ -1,0 +1,634 @@
+
+===== TIC-TAX : exécution complète des scripts 01 à 06 =====
+
+Session altered.
+
+
+CON_NAME                                                                                                                                                        
+------------------------------                                                                                                                                  
+XEPDB1                                                                                                                                                          
+
+===== 01. Création de l'administrateur TICTAX_ADMIN =====
+
+PL/SQL procedure successfully completed.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+PRIVILEGE                                                                                                                                                       
+-------------------------                                                                                                                                       
+ALTER USER                                                                                                                                                      
+CREATE PROCEDURE                                                                                                                                                
+CREATE PUBLIC SYNONYM                                                                                                                                           
+CREATE SEQUENCE                                                                                                                                                 
+CREATE SESSION                                                                                                                                                  
+CREATE TABLE                                                                                                                                                    
+CREATE TRIGGER                                                                                                                                                  
+CREATE USER                                                                                                                                                     
+DROP PUBLIC SYNONYM                                                                                                                                             
+DROP USER                                                                                                                                                       
+SELECT ANY DICTIONARY                                                                                                                                           
+
+11 rows selected.
+
+
+===== 02. Création des tables =====
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+TABLE_NAME                                                                                                                                                      
+--------------------                                                                                                                                            
+BUDGETS                                                                                                                                                         
+CATEGORIES                                                                                                                                                      
+COMPTES                                                                                                                                                         
+TRANSACTIONS                                                                                                                                                    
+
+
+===== 03. Création des trois utilisateurs restreints =====
+
+User created.
+
+
+User created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+Synonym created.
+
+
+GRANTEE         PRIVILEGE                                                                                                                                       
+--------------- -------------------------                                                                                                                       
+USER_GESTION    CREATE SESSION                                                                                                                                  
+USER_LECTURE    CREATE SESSION                                                                                                                                  
+USER_SAISIE     CREATE SESSION                                                                                                                                  
+
+
+GRANTEE         TABLE_NAME      PRIVILEGE                                                                                                                       
+--------------- --------------- -------------------------                                                                                                       
+USER_GESTION    BUDGETS         DELETE                                                                                                                          
+USER_GESTION    BUDGETS         INSERT                                                                                                                          
+USER_GESTION    BUDGETS         SELECT                                                                                                                          
+USER_GESTION    BUDGETS         UPDATE                                                                                                                          
+USER_GESTION    CATEGORIES      DELETE                                                                                                                          
+USER_GESTION    CATEGORIES      INSERT                                                                                                                          
+USER_GESTION    CATEGORIES      SELECT                                                                                                                          
+USER_GESTION    CATEGORIES      UPDATE                                                                                                                          
+USER_GESTION    COMPTES         DELETE                                                                                                                          
+USER_GESTION    COMPTES         INSERT                                                                                                                          
+USER_GESTION    COMPTES         SELECT                                                                                                                          
+USER_GESTION    COMPTES         UPDATE                                                                                                                          
+USER_GESTION    TRANSACTIONS    DELETE                                                                                                                          
+USER_GESTION    TRANSACTIONS    INSERT                                                                                                                          
+USER_GESTION    TRANSACTIONS    SELECT                                                                                                                          
+USER_GESTION    TRANSACTIONS    UPDATE                                                                                                                          
+USER_LECTURE    BUDGETS         SELECT                                                                                                                          
+USER_LECTURE    CATEGORIES      SELECT                                                                                                                          
+USER_LECTURE    COMPTES         SELECT                                                                                                                          
+USER_LECTURE    TRANSACTIONS    SELECT                                                                                                                          
+USER_SAISIE     BUDGETS         SELECT                                                                                                                          
+USER_SAISIE     CATEGORIES      SELECT                                                                                                                          
+USER_SAISIE     COMPTES         SELECT                                                                                                                          
+USER_SAISIE     TRANSACTIONS    INSERT                                                                                                                          
+USER_SAISIE     TRANSACTIONS    SELECT                                                                                                                          
+
+25 rows selected.
+
+
+===== 04. Package PKG_TICTAX =====
+
+Package created.
+
+
+Package body created.
+
+No errors.
+No errors.
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS 
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------
+PKG_TICTAX                                                                                                                       PACKAGE                 VALID  
+PKG_TICTAX                                                                                                                       PACKAGE BODY            VALID  
+
+
+===== 05. Déclencheurs et audit =====
+
+Trigger created.
+
+
+Table created.
+
+
+Table created.
+
+
+Grant succeeded.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+TRIGGER_NAME              TRIGGER_TYPE                                                                                                                          
+------------------------- ----------------                                                                                                                      
+TRIGGERING_EVENT                                                                                                                                                
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME      STATUS                                                                                                                                          
+--------------- --------                                                                                                                                        
+TRG_AUDIT_COMPTES         AFTER EACH ROW                                                                                                                        
+INSERT OR UPDATE OR DELETE                                                                                                                                      
+COMPTES         ENABLED                                                                                                                                         
+                                                                                                                                                                
+TRG_AUDIT_DDL             AFTER EVENT                                                                                                                           
+DDL                                                                                                                                                             
+                ENABLED                                                                                                                                         
+                                                                                                                                                                
+TRG_AUDIT_TRANSACTIONS    AFTER EACH ROW                                                                                                                        
+INSERT OR UPDATE OR DELETE                                                                                                                                      
+TRANSACTIONS    ENABLED                                                                                                                                         
+                                                                                                                                                                
+TRG_MAJ_SOLDE             AFTER EACH ROW                                                                                                                        
+INSERT                                                                                                                                                          
+TRANSACTIONS    ENABLED                                                                                                                                         
+                                                                                                                                                                
+
+
+no rows selected
+
+
+===== T1. Données de démonstration (TICTAX_ADMIN) =====
+Compte créé : Compte courant                                                                                                                                    
+Compte créé : Épargne                                                                                                                                           
+Compte créé : Espèces                                                                                                                                           
+
+PL/SQL procedure successfully completed.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+Budget défini pour 12/2026 : 1500 MAD                                                                                                                           
+Budget défini pour 12/2026 : 400 MAD                                                                                                                            
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+ ID_COMPTE NOM_COMPTE                                         TYPE_COMPT      SOLDE                                                                             
+---------- -------------------------------------------------- ---------- ----------                                                                             
+         1 Compte courant                                     COURANT          5000                                                                             
+         2 Épargne                                            EPARGNE          2000                                                                             
+         3 Espèces                                            ESPECES           500                                                                             
+
+
+ID_CATEGORIE NOM_CATEGORIE                                      TYPE_CATEG                                                                                      
+------------ -------------------------------------------------- ----------                                                                                      
+           1 Salaire                                            REVENU                                                                                          
+           2 Freelance                                          REVENU                                                                                          
+           3 Alimentation                                       DEPENSE                                                                                         
+           4 Transport                                          DEPENSE                                                                                         
+
+
+===== T2. Transactions et mise à jour des soldes =====
+Transaction ajoutée : Salaire de décembre (8000 MAD)                                                                                                            
+Transaction ajoutée : Courses (650 MAD)                                                                                                                         
+Transaction ajoutée : Taxi (120 MAD)                                                                                                                            
+Transaction ajoutée : Projet freelance (1500 MAD)                                                                                                               
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+ ID_COMPTE NOM_COMPTE                                              SOLDE                                                                                        
+---------- -------------------------------------------------- ----------                                                                                        
+         1 Compte courant                                          12230                                                                                        
+         2 Épargne                                                  3500                                                                                        
+         3 Espèces                                                   500                                                                                        
+
+--- Fonctions du package
+
+SOLDE_COMPTE_COURANT DEPENSES_ALIMENTATION DEPENSES_TRANSPORT                                                                                                   
+-------------------- --------------------- ------------------                                                                                                   
+               12230                   650                120                                                                                                   
+
+
+===== T3. Gestion des exceptions =====
+--- Montant négatif (ORA-20001)
+Erreur interceptée : ORA-20001: Le montant doit être strictement positif.                                                                                       
+
+PL/SQL procedure successfully completed.
+
+--- Compte inconnu (ORA-20003)
+Erreur interceptée : ORA-20003: Compte inconnu : 99                                                                                                             
+
+PL/SQL procedure successfully completed.
+
+--- Catégorie inconnue (ORA-20004)
+Erreur interceptée : ORA-20004: Catégorie inconnue : 99                                                                                                         
+
+PL/SQL procedure successfully completed.
+
+--- Solde insuffisant (ORA-20002, déclencheur)
+Erreur interceptée : ORA-20002: Solde insuffisant sur le compte 3
+ORA-06512: at "TICTAX_ADMIN.TRG_MAJ_SOLDE", line 16
+ORA-04088: error during execution of      
+trigger 'TICTAX_ADMIN.TRG_MAJ_SOLDE'                                                                                                                            
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- Compte en double (DUP_VAL_ON_INDEX -> ORA-20005)
+Erreur interceptée : ORA-20005: Le compte "Épargne" existe déjà.                                                                                                
+
+PL/SQL procedure successfully completed.
+
+--- Budget sur une catégorie de revenus (ORA-20005)
+Erreur interceptée : ORA-20005: Un budget ne peut concerner qu'une catégorie de dépenses.                                                                       
+
+PL/SQL procedure successfully completed.
+
+--- Budget en double (DUP_VAL_ON_INDEX -> ORA-20005)
+Erreur interceptée : ORA-20005: Un budget existe déjà pour cette catégorie et ce mois.                                                                          
+
+PL/SQL procedure successfully completed.
+
+--- Fonction sur un compte inconnu (NO_DATA_FOUND -> ORA-20003)
+SELECT pkg_tictax.get_solde_compte(99) FROM dual
+       *
+ERROR at line 1:
+ORA-20003: Compte inconnu : 99
+ORA-06512: at "TICTAX_ADMIN.PKG_TICTAX", line 118 
+
+
+--- Les soldes n'ont pas changé après les erreurs
+
+ ID_COMPTE NOM_COMPTE                                              SOLDE                                                                                        
+---------- -------------------------------------------------- ----------                                                                                        
+         1 Compte courant                                          12230                                                                                        
+         2 Épargne                                                  3500                                                                                        
+         3 Espèces                                                   500                                                                                        
+
+
+===== T4. Droits DML des trois utilisateurs =====
+--- USER_LECTURE : lecture autorisée
+
+ ID_COMPTE NOM_COMPTE                                              SOLDE                                                                                        
+---------- -------------------------------------------------- ----------                                                                                        
+         1 Compte courant                                          12230                                                                                        
+         2 Épargne                                                  3500                                                                                        
+         3 Espèces                                                   500                                                                                        
+
+
+SOLDE_EPARGNE                                                                                                                                                   
+-------------                                                                                                                                                   
+         3500                                                                                                                                                   
+
+--- USER_LECTURE : insertion interdite (ORA-01031 attendu)
+INSERT INTO transactions (id_compte, id_categorie, montant, type_op, description)
+            *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+--- USER_SAISIE : insertion autorisée
+
+1 row created.
+
+
+Commit complete.
+
+
+ ID_COMPTE NOM_COMPTE                                              SOLDE                                                                                        
+---------- -------------------------------------------------- ----------                                                                                        
+         1 Compte courant                                          12030                                                                                        
+         2 Épargne                                                  3500                                                                                        
+         3 Espèces                                                   500                                                                                        
+
+--- USER_SAISIE : modification interdite (ORA-01031 attendu)
+UPDATE transactions SET montant = 1 WHERE description = 'Taxi'
+       *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+--- USER_GESTION : modification et suppression autorisées
+
+1 row updated.
+
+
+1 row created.
+
+
+1 row deleted.
+
+
+1 row updated.
+
+
+Commit complete.
+
+
+ID_CATEGORIE NOM_CATEGORIE                                      TYPE_CATEG                                                                                      
+------------ -------------------------------------------------- ----------                                                                                      
+           1 Salaire                                            REVENU                                                                                          
+           2 Freelance                                          REVENU                                                                                          
+           3 Alimentation                                       DEPENSE                                                                                         
+           4 Transport et taxi                                  DEPENSE                                                                                         
+
+
+ ID_BUDGET ID_CATEGORIE       MOIS      ANNEE MONTANT_MAX                                                                                                       
+---------- ------------ ---------- ---------- -----------                                                                                                       
+         1            3         12       2026        1600                                                                                                       
+         2            4         12       2026         400                                                                                                       
+
+
+===== T5. Ordres DDL refusés pour les trois utilisateurs =====
+--- USER_LECTURE
+CREATE TABLE test_ddl (id NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+CREATE VIEW v_test AS SELECT * FROM comptes
+            *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+ALTER TABLE tictax_admin.comptes ADD colonne_test NUMBER
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+DROP TABLE tictax_admin.comptes
+                        *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+--- USER_SAISIE
+CREATE TABLE test_ddl (id NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+CREATE SEQUENCE seq_test
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+ALTER TABLE tictax_admin.transactions ADD colonne_test NUMBER
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+DROP TABLE tictax_admin.transactions
+                        *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+--- USER_GESTION
+CREATE TABLE test_ddl (id NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+ALTER TABLE tictax_admin.budgets ADD colonne_test NUMBER
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+DROP TABLE tictax_admin.budgets
+                        *
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+CREATE USER pirate IDENTIFIED BY "Pirate#2026"
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges 
+
+
+
+===== T6. Consultation des tables d'audit =====
+--- Modification de structure par l'administrateur (autorisée)
+
+Index created.
+
+
+Index dropped.
+
+--- AUDIT_DONNEES
+
+  ID_AUDIT NOM_TABLE                      OPERATION  UTILISATEUR     DATE_ACTION      DETAILS                                                                   
+---------- ------------------------------ ---------- --------------- ---------------- ---------------------------------------------                             
+         1 COMPTES                        INSERT     TICTAX_ADMIN    22/12/2026 17:34 id_compte=1, solde=5000                                                   
+         2 COMPTES                        INSERT     TICTAX_ADMIN    22/12/2026 17:34 id_compte=2, solde=2000                                                   
+         3 COMPTES                        INSERT     TICTAX_ADMIN    22/12/2026 17:34 id_compte=3, solde=500                                                    
+         4 TRANSACTIONS                   INSERT     TICTAX_ADMIN    22/12/2026 17:34 id_transaction=1, montant=8000                                            
+         5 COMPTES                        UPDATE     TICTAX_ADMIN    22/12/2026 17:34 id_compte=1, solde=13000                                                  
+         6 TRANSACTIONS                   INSERT     TICTAX_ADMIN    22/12/2026 17:34 id_transaction=2, montant=650                                             
+         7 COMPTES                        UPDATE     TICTAX_ADMIN    22/12/2026 17:34 id_compte=1, solde=12350                                                  
+         8 TRANSACTIONS                   INSERT     TICTAX_ADMIN    22/12/2026 17:34 id_transaction=3, montant=120                                             
+         9 COMPTES                        UPDATE     TICTAX_ADMIN    22/12/2026 17:34 id_compte=1, solde=12230                                                  
+        10 TRANSACTIONS                   INSERT     TICTAX_ADMIN    22/12/2026 17:34 id_transaction=4, montant=1500                                            
+        11 COMPTES                        UPDATE     TICTAX_ADMIN    22/12/2026 17:34 id_compte=2, solde=3500                                                   
+        13 TRANSACTIONS                   INSERT     USER_SAISIE     22/12/2026 17:34 id_transaction=6, montant=200                                             
+        14 COMPTES                        UPDATE     USER_SAISIE     22/12/2026 17:34 id_compte=1, solde=12030                                                  
+
+13 rows selected.
+
+--- Audit des données vu par USER_GESTION
+
+NB_LIGNES_AUDIT                                                                                                                                                 
+---------------                                                                                                                                                 
+             13                                                                                                                                                 
+
+--- AUDIT_STRUCTURE
+
+  ID_AUDIT OPERATION    TYPE_OBJET   NOM_OBJET                 UTILISATEUR     DATE_ACTION                                                                      
+---------- ------------ ------------ ------------------------- --------------- ----------------                                                                 
+         1 CREATE       INDEX        IDX_TRANS_DATE            TICTAX_ADMIN    22/12/2026 17:34                                                                 
+         2 DROP         INDEX        IDX_TRANS_DATE            TICTAX_ADMIN    22/12/2026 17:34                                                                 
+
+
+===== Fin des tests =====
+
+===== Contrôle final : objets du schéma TICTAX_ADMIN =====
+
+OBJECT_TYPE      OBJECT_NAME                  STATUS                                                                                                            
+---------------- ---------------------------- -------                                                                                                           
+INDEX            SYS_C009314                  VALID                                                                                                             
+INDEX            SYS_C009315                  VALID                                                                                                             
+INDEX            SYS_C009320                  VALID                                                                                                             
+INDEX            SYS_C009321                  VALID                                                                                                             
+INDEX            SYS_C009330                  VALID                                                                                                             
+INDEX            SYS_C009340                  VALID                                                                                                             
+INDEX            SYS_C009348                  VALID                                                                                                             
+INDEX            SYS_C009353                  VALID                                                                                                             
+INDEX            UK_BUDGETS_PERIODE           VALID                                                                                                             
+PACKAGE          PKG_TICTAX                   VALID                                                                                                             
+PACKAGE BODY     PKG_TICTAX                   VALID                                                                                                             
+SEQUENCE         ISEQ$$_76744                 VALID                                                                                                             
+SEQUENCE         ISEQ$$_76748                 VALID                                                                                                             
+SEQUENCE         ISEQ$$_76752                 VALID                                                                                                             
+SEQUENCE         ISEQ$$_76755                 VALID                                                                                                             
+SEQUENCE         ISEQ$$_76762                 VALID                                                                                                             
+SEQUENCE         ISEQ$$_76765                 VALID                                                                                                             
+TABLE            AUDIT_DONNEES                VALID                                                                                                             
+TABLE            AUDIT_STRUCTURE              VALID                                                                                                             
+TABLE            BUDGETS                      VALID                                                                                                             
+TABLE            CATEGORIES                   VALID                                                                                                             
+TABLE            COMPTES                      VALID                                                                                                             
+TABLE            TRANSACTIONS                 VALID                                                                                                             
+TRIGGER          TRG_AUDIT_COMPTES            VALID                                                                                                             
+TRIGGER          TRG_AUDIT_DDL                VALID                                                                                                             
+TRIGGER          TRG_AUDIT_TRANSACTIONS       VALID                                                                                                             
+TRIGGER          TRG_MAJ_SOLDE                VALID                                                                                                             
+
+27 rows selected.
+
+
+OBJETS_INVALIDES                                                                                                                                                
+----------------                                                                                                                                                
+               0                                                                                                                                                
+
