@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TIC-TAX — Discours de présentation</title>
+<style>
+@page { size: A4; margin: 15mm 16mm 16mm;
+  @bottom-left { content: "TIC-TAX — Discours de présentation"; font-family: Arial, sans-serif; font-size: 8.5pt; color: #777; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-family: Arial, sans-serif; font-size: 8.5pt; color: #777; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Liberation Sans",Arial,sans-serif;color:#202020;font-size:11.4pt;line-height:1.38}
+.page{break-after:page}
+.page:last-child{break-after:auto}
+header{border-bottom:3px solid #7024F5;padding-bottom:10px;margin-bottom:14px}
+header .top{font-size:9.5pt;color:#666;margin-bottom:5px}
+h1{font-size:23pt;line-height:1.15;letter-spacing:-.4px}
+.speaker{gap:12px;display:flex;align-items:baseline;justify-content:space-between;background:#F3EDFF;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.speaker h2{font-size:15pt;color:#7024F5}
+.speaker span{font-size:10pt;color:#514668}
+section{margin-bottom:14px;break-inside:avoid}
+h3{font-size:13pt;margin-bottom:5px;color:#7024F5}
+h3 small{font-weight:400;color:#666;font-size:9.5pt;margin-left:6px}
+ul{padding-left:19px}
+li{margin-bottom:4px;padding-left:2px}
+li:last-child{margin-bottom:0}
+code{font-family:"Liberation Mono",monospace;font-size:.87em;background:#f3f1f6;border-radius:3px;padding:0 3px;overflow-wrap:anywhere}
+pre{font-family:"Liberation Mono",monospace;font-size:9.1pt;line-height:1.4;background:#F7F5FB;border-left:3px solid #7024F5;border-radius:4px;padding:6px 10px;margin:6px 0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:10.6pt;line-height:1.3;margin:5px 0}
+th{text-align:left;background:#F3EDFF;color:#4b16ad;font-weight:700;padding:5px 8px}
+td{padding:5px 8px;border-bottom:1px solid #e8e4ef;vertical-align:top}
+td:first-child{font-family:"Liberation Mono",monospace;font-size:9.5pt;font-weight:700;white-space:nowrap}
+.end{border-top:1px solid #ddd5ed;padding-top:9px;margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="page">
+<header>
+<div class="top">SupMTI Oujda — CISI4 · Projet Oracle 21c XE</div>
+<h1>TIC-TAX — Discours de présentation</h1>
+</header>
+<div class="speaker"><h2>Partie 1 — NABILE BOUCHNAIFE</h2><span>Idée, tables et interface</span></div>
+
+<section>
+<h3>L’idée du projet</h3>
+<ul>
+<li>Bonjour. Avec Mohammed El Moussaoui, nous allons vous présenter TIC-TAX.</li>
+<li>Quand on a plusieurs comptes, il n’est pas toujours facile de savoir où va notre argent.</li>
+<li>TIC-TAX permet de suivre nos revenus et nos dépenses, et de fixer des budgets mensuels.</li>
+<li>C’est une application locale qui fonctionne avec une base Oracle 21c XE.</li>
+</ul>
+</section>
+
+<section>
+<h3>Les tables et leurs relations</h3>
+<table>
+<tr><th>Table</th><th>Contenu</th></tr>
+<tr><td>COMPTES</td><td>Les comptes : courant, épargne ou espèces, avec leur solde.</td></tr>
+<tr><td>CATEGORIES</td><td>Les catégories de revenus et de dépenses.</td></tr>
+<tr><td>TRANSACTIONS</td><td>Chaque revenu ou dépense : compte, catégorie, montant et date.</td></tr>
+<tr><td>BUDGETS</td><td>Le montant maximum de dépenses pour une catégorie, pour un mois donné.</td></tr>
+</table>
+<ul>
+<li>Un compte peut avoir plusieurs transactions, et une catégorie aussi.</li>
+<li>Chaque transaction est liée à un seul compte et à une seule catégorie.</li>
+<li>Une catégorie de dépenses peut avoir un budget par mois.</li>
+<li>Nous avons aussi deux tables d’audit : <code>AUDIT_DONNEES</code> et <code>AUDIT_STRUCTURE</code>.</li>
+</ul>
+</section>
+
+<section>
+<h3>L’interface</h3>
+<ul>
+<li>L’interface est développée avec Next.js et son serveur communique avec Oracle.</li>
+<li><strong>Connexion :</strong> chaque utilisateur voit les actions autorisées pour son rôle.</li>
+<li><strong>Comptes :</strong> on voit la liste des comptes, leurs soldes et le total.</li>
+<li><strong>Transactions :</strong> on consulte l’historique et on ajoute un revenu ou une dépense.</li>
+<li><strong>Budgets :</strong> une barre compare les dépenses du mois au budget fixé.</li>
+<li><strong>Audit :</strong> on consulte l’historique des modifications, selon ses droits.</li>
+</ul>
+</section>
+<div class="end">Je laisse maintenant la parole à Mohammed pour la partie Oracle.</div>
+</div>
+
+<div class="page">
+<div class="speaker"><h2>Partie 2 — Mohammed El Moussaoui</h2><span>Oracle SQL Developer</span></div>
+
+<section>
+<h3>1. Connexion et création de l’administrateur <small>01_admin_setup.sql</small></h3>
+<ul>
+<li>Merci Nabile. Dans Oracle SQL Developer, nous avons créé une nouvelle connexion avec l’utilisateur <code>SYS</code> et le rôle <code>SYSDBA</code>.</li>
+<li>Nous nous sommes connectés à <code>localhost</code>, port <code>1521</code>, service <code>XE</code>, puis nous sommes passés dans la base pluggable <code>XEPDB1</code>.</li>
+<pre>ALTER SESSION SET CONTAINER = XEPDB1;
+CREATE USER tictax_admin IDENTIFIED BY "mot_de_passe"
+  DEFAULT TABLESPACE users
+  TEMPORARY TABLESPACE temp
+  QUOTA UNLIMITED ON users;</pre>
+<li>Nous avons créé <code>TICTAX_ADMIN</code> dans cette base. Il possède tous les objets du projet.</li>
+<li>Avec <code>GRANT</code>, nous lui avons donné le droit de créer les tables, le package, les déclencheurs et les autres utilisateurs.</li>
+<li>Dans la feuille SQL, nous avons utilisé <strong>F5</strong> pour exécuter tout le script.</li>
+</ul>
+</section>
+
+<section>
+<h3>2. Création des tables <small>02_schema_tables.sql</small></h3>
+<ul>
+<li>Ensuite, nous avons ouvert une nouvelle connexion avec <code>TICTAX_ADMIN</code> sur <code>XEPDB1</code>, et exécuté la suite avec cet utilisateur.</li>
+<li>Avec <code>CREATE TABLE</code>, nous avons créé les quatre tables. Chaque identifiant est une clé primaire générée automatiquement.</li>
+<li><code>NOT NULL</code> rend un champ obligatoire, <code>UNIQUE</code> empêche les doublons, et les clés étrangères relient les tables.</li>
+<pre>id_compte NUMBER NOT NULL REFERENCES comptes (id_compte),
+-- ...
+CONSTRAINT ck_trans_montant CHECK (montant &gt; 0)</pre>
+<li>Les contraintes <code>CHECK</code> vérifient par exemple que le montant est positif et que le solde ne devient pas négatif.</li>
+</ul>
+</section>
+
+<section>
+<h3>3. Création des trois utilisateurs <small>03_users_privileges.sql</small></h3>
+<ul>
+<li>Toujours avec <code>TICTAX_ADMIN</code>, nous avons créé trois utilisateurs avec <code>CREATE USER</code>.</li>
+<pre>CREATE USER user_lecture IDENTIFIED BY "mot_de_passe";
+GRANT CREATE SESSION TO user_lecture;
+GRANT SELECT ON comptes TO user_lecture;</pre>
+<li><code>USER_LECTURE</code> peut seulement consulter les quatre tables.</li>
+<li><code>USER_SAISIE</code> peut consulter, et ajouter des lignes dans <code>TRANSACTIONS</code>.</li>
+<li><code>USER_GESTION</code> peut ajouter, lire, modifier et supprimer les données des quatre tables.</li>
+<li>Leur seul droit système est <code>CREATE SESSION</code>, pour se connecter. Ils n’ont aucun droit DDL.</li>
+<li>Les synonymes publics leur permettent d’écrire directement le nom des tables, sans mettre le nom de l’administrateur devant.</li>
+</ul>
+</section>
+</div>
+
+<div class="page">
+<section>
+<h3>4. Le package PL/SQL <small>04_package_plsql.sql</small></h3>
+<ul>
+<li>Nous avons créé <code>PKG_TICTAX</code> avec une spécification, qui déclare les opérations, et un corps, qui contient leur code.</li>
+<li><strong>Trois procédures :</strong> <code>ajouter_compte</code>, <code>ajouter_transaction</code> et <code>definir_budget</code>.</li>
+<li><strong>Deux fonctions :</strong> <code>get_solde_compte</code> renvoie le solde d’un compte, et <code>get_total_depenses_mois</code> renvoie les dépenses d’une catégorie pour un mois.</li>
+<li><strong>Exceptions :</strong> avec <code>RAISE_APPLICATION_ERROR</code>, nous affichons des messages clairs, par exemple pour un compte inconnu ou un montant incorrect.</li>
+<li>Nous avons aussi géré <code>DUP_VAL_ON_INDEX</code> pour les doublons et <code>NO_DATA_FOUND</code> quand un élément n’existe pas.</li>
+<pre>CREATE OR REPLACE PACKAGE pkg_tictax AUTHID CURRENT_USER AS ...</pre>
+<li><code>AUTHID CURRENT_USER</code> exécute le package avec les droits de l’utilisateur connecté. Les trois utilisateurs peuvent l’appeler avec le droit <code>EXECUTE</code>.</li>
+<li>Ainsi, <code>USER_LECTURE</code> ne peut pas ajouter des données en passant par le package : Oracle refuse l’opération.</li>
+</ul>
+</section>
+
+<section>
+<h3>5. Les déclencheurs <small>05_triggers_audit.sql</small></h3>
+<ul>
+<li>Nous avons créé quatre déclencheurs automatiques.</li>
+<pre>CREATE OR REPLACE TRIGGER trg_maj_solde
+AFTER INSERT ON transactions
+FOR EACH ROW</pre>
+<li><code>TRG_MAJ_SOLDE</code> ajoute le montant au solde pour un revenu, ou le retire pour une dépense.</li>
+<li>Si le solde est insuffisant, il refuse la transaction avec l’erreur <code>ORA-20002</code>.</li>
+<li><code>TRG_AUDIT_TRANSACTIONS</code> enregistre chaque ajout, modification ou suppression d’une transaction.</li>
+<li><code>TRG_AUDIT_COMPTES</code> fait la même chose pour les comptes, y compris quand un solde change.</li>
+<li><code>TRG_AUDIT_DDL</code> se déclenche après une modification de la structure du schéma : création, modification ou suppression d’un objet.</li>
+</ul>
+</section>
+
+<section>
+<h3>6. L’audit</h3>
+<ul>
+<li><code>AUDIT_DONNEES</code> garde la table modifiée, l’opération, le nom de l’utilisateur, la date et quelques détails.</li>
+<li><code>AUDIT_STRUCTURE</code> garde le type d’opération, l’objet concerné, l’utilisateur et la date.</li>
+<li><code>USER_GESTION</code> peut lire l’audit des données. L’audit de la structure n’est accessible à aucun des trois utilisateurs.</li>
+<li>Pour vérifier, nous avons essayé de créer une table avec un utilisateur limité : Oracle a refusé avec <code>ORA-01031</code>.</li>
+</ul>
+</section>
+<div class="end">Voilà notre projet. Merci pour votre attention. Avez-vous des questions ?</div>
+</div>
+
+</body>
+</html>
