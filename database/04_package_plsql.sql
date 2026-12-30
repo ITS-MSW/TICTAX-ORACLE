@@ -1,19 +1,9 @@
--- ============================================================
--- 04_package_plsql.sql
--- Étape 4 du sujet : package PL/SQL PKG_TICTAX
--- ------------------------------------------------------------
--- Exécuté par TICTAX_ADMIN.
--- Contient 3 procédures et 2 fonctions, avec gestion
--- des exceptions.
--- ============================================================
+-- Package PL/SQL PKG_TICTAX (TICTAX_ADMIN)
 
 PROMPT
 PROMPT ===== 04. Package PKG_TICTAX =====
 
--- Spécification du package
--- AUTHID CURRENT_USER : le package s'exécute avec les droits
--- de l'utilisateur connecté. USER_LECTURE peut donc lire,
--- mais ne peut pas écrire via les procédures.
+-- AUTHID CURRENT_USER : on garde les droits de l'utilisateur connecté
 CREATE OR REPLACE PACKAGE pkg_tictax AUTHID CURRENT_USER AS
 
   PROCEDURE ajouter_compte (
@@ -48,12 +38,8 @@ CREATE OR REPLACE PACKAGE pkg_tictax AUTHID CURRENT_USER AS
 END pkg_tictax;
 /
 
--- Corps du package
 CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
 
-  -- ----------------------------------------------------------
-  -- Ajoute un compte avec son solde initial
-  -- ----------------------------------------------------------
   PROCEDURE ajouter_compte (
     p_nom           IN VARCHAR2,
     p_type          IN VARCHAR2,
@@ -75,10 +61,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
       RAISE;
   END ajouter_compte;
 
-  -- ----------------------------------------------------------
-  -- Ajoute une transaction (REVENU ou DEPENSE)
-  -- Le solde du compte est mis à jour par le déclencheur TRG_MAJ_SOLDE
-  -- ----------------------------------------------------------
+  -- le solde est mis à jour par le trigger
   PROCEDURE ajouter_transaction (
     p_id_compte    IN NUMBER,
     p_id_categorie IN NUMBER,
@@ -88,18 +71,15 @@ CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
   ) IS
     v_nb NUMBER;
   BEGIN
-    -- Montant strictement positif
     IF p_montant IS NULL OR p_montant <= 0 THEN
       RAISE_APPLICATION_ERROR(-20001, 'Le montant doit être strictement positif.');
     END IF;
 
-    -- Le compte doit exister
     SELECT COUNT(*) INTO v_nb FROM comptes WHERE id_compte = p_id_compte;
     IF v_nb = 0 THEN
       RAISE_APPLICATION_ERROR(-20003, 'Compte inconnu : ' || p_id_compte);
     END IF;
 
-    -- La catégorie doit exister
     SELECT COUNT(*) INTO v_nb FROM categories WHERE id_categorie = p_id_categorie;
     IF v_nb = 0 THEN
       RAISE_APPLICATION_ERROR(-20004, 'Catégorie inconnue : ' || p_id_categorie);
@@ -114,9 +94,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
       RAISE;
   END ajouter_transaction;
 
-  -- ----------------------------------------------------------
-  -- Définit le budget d'une catégorie pour un mois
-  -- ----------------------------------------------------------
   PROCEDURE definir_budget (
     p_id_categorie IN NUMBER,
     p_mois         IN NUMBER,
@@ -129,7 +106,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
       RAISE_APPLICATION_ERROR(-20001, 'Le montant maximum doit être strictement positif.');
     END IF;
 
-    -- Un budget ne concerne qu'une catégorie de dépenses
     BEGIN
       SELECT type_categorie INTO v_type
         FROM categories
@@ -154,9 +130,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
       RAISE;
   END definir_budget;
 
-  -- ----------------------------------------------------------
-  -- Retourne le solde d'un compte
-  -- ----------------------------------------------------------
   FUNCTION get_solde_compte (p_id_compte IN NUMBER) RETURN NUMBER IS
     v_solde comptes.solde%TYPE;
   BEGIN
@@ -169,9 +142,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
       RAISE_APPLICATION_ERROR(-20003, 'Compte inconnu : ' || p_id_compte);
   END get_solde_compte;
 
-  -- ----------------------------------------------------------
-  -- Retourne le total des dépenses d'une catégorie pour un mois
-  -- ----------------------------------------------------------
   FUNCTION get_total_depenses_mois (
     p_id_categorie IN NUMBER,
     p_mois         IN NUMBER,
@@ -191,11 +161,9 @@ CREATE OR REPLACE PACKAGE BODY pkg_tictax AS
 END pkg_tictax;
 /
 
--- Affichage des erreurs de compilation éventuelles
 SHOW ERRORS PACKAGE pkg_tictax
 SHOW ERRORS PACKAGE BODY pkg_tictax
 
--- Droit d'exécution pour les trois utilisateurs
 GRANT EXECUTE ON pkg_tictax TO user_lecture;
 GRANT EXECUTE ON pkg_tictax TO user_saisie;
 GRANT EXECUTE ON pkg_tictax TO user_gestion;

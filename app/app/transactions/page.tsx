@@ -42,6 +42,7 @@ export default async function TransactionsPage({
   let lectureErreur = "";
   try {
     const data = await withDb(session.user, session.password, async (conn) => {
+      // TODO: ajouter la pagination plus tard
       const t = await conn.execute<Transaction>(
         `SELECT t.id_transaction, c.nom_compte, g.nom_categorie, t.montant,
                 t.type_op, t.description, t.date_op

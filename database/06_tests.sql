@@ -1,22 +1,10 @@
--- ============================================================
--- 06_tests.sql
--- Données de démonstration et tests
--- ------------------------------------------------------------
--- T1. Données de démonstration
--- T2. Appels du package et vérification des soldes
--- T3. Gestion des exceptions
--- T4. Droits DML des trois utilisateurs
--- T5. Refus des ordres DDL (ORA-01031)
--- T6. Consultation des tables d'audit
--- ============================================================
+-- Données de test et tests du projet
 
 SET SERVEROUTPUT ON
 WHENEVER SQLERROR CONTINUE
 
--- ============================================================
 PROMPT
 PROMPT ===== T1. Données de démonstration (TICTAX_ADMIN) =====
--- ============================================================
 CONNECT tictax_admin/TicTax_Admin#2026@localhost:1521/XEPDB1
 SET SERVEROUTPUT ON
 
@@ -42,10 +30,9 @@ COMMIT;
 SELECT id_compte, nom_compte, type_compte, solde FROM comptes ORDER BY id_compte;
 SELECT id_categorie, nom_categorie, type_categorie FROM categories ORDER BY id_categorie;
 
--- ============================================================
 PROMPT
 PROMPT ===== T2. Transactions et mise à jour des soldes =====
--- ============================================================
+-- soldes attendus : courant 12230, épargne 3500, espèces 500
 BEGIN
   pkg_tictax.ajouter_transaction(1, 1, 8000, 'REVENU',  'Salaire de décembre');
   pkg_tictax.ajouter_transaction(1, 3,  650, 'DEPENSE', 'Courses');
@@ -55,7 +42,6 @@ END;
 /
 COMMIT;
 
--- Solde attendu : courant 12230, épargne 3500, espèces 500
 SELECT id_compte, nom_compte, solde FROM comptes ORDER BY id_compte;
 
 PROMPT --- Fonctions du package
@@ -64,10 +50,8 @@ SELECT pkg_tictax.get_solde_compte(1) AS solde_compte_courant,
        pkg_tictax.get_total_depenses_mois(4, 12, 2026) AS depenses_transport
   FROM dual;
 
--- ============================================================
 PROMPT
 PROMPT ===== T3. Gestion des exceptions =====
--- ============================================================
 PROMPT --- Montant négatif (ORA-20001)
 BEGIN
   pkg_tictax.ajouter_transaction(1, 3, -50, 'DEPENSE', 'Montant négatif');
@@ -138,10 +122,8 @@ SELECT pkg_tictax.get_solde_compte(99) FROM dual;
 PROMPT --- Les soldes n'ont pas changé après les erreurs
 SELECT id_compte, nom_compte, solde FROM comptes ORDER BY id_compte;
 
--- ============================================================
 PROMPT
 PROMPT ===== T4. Droits DML des trois utilisateurs =====
--- ============================================================
 PROMPT --- USER_LECTURE : lecture autorisée
 CONNECT user_lecture/Lecture#2026@localhost:1521/XEPDB1
 SET SERVEROUTPUT ON
@@ -183,10 +165,8 @@ COMMIT;
 SELECT id_categorie, nom_categorie, type_categorie FROM categories ORDER BY id_categorie;
 SELECT id_budget, id_categorie, mois, annee, montant_max FROM budgets ORDER BY id_budget;
 
--- ============================================================
 PROMPT
 PROMPT ===== T5. Ordres DDL refusés pour les trois utilisateurs =====
--- ============================================================
 PROMPT --- USER_LECTURE
 CONNECT user_lecture/Lecture#2026@localhost:1521/XEPDB1
 SET SERVEROUTPUT ON
@@ -211,10 +191,8 @@ ALTER TABLE tictax_admin.budgets ADD colonne_test NUMBER;
 DROP TABLE tictax_admin.budgets;
 CREATE USER pirate IDENTIFIED BY "Pirate#2026";
 
--- ============================================================
 PROMPT
 PROMPT ===== T6. Consultation des tables d'audit =====
--- ============================================================
 CONNECT tictax_admin/TicTax_Admin#2026@localhost:1521/XEPDB1
 SET SERVEROUTPUT ON
 

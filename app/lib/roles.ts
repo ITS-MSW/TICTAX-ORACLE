@@ -1,3 +1,4 @@
+// ici on cache juste les boutons, les vrais droits sont dans Oracle
 export function droits(utilisateur: string) {
   const u = utilisateur.toUpperCase();
   const admin = u === "TICTAX_ADMIN";

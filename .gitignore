@@ -2,8 +2,6 @@ node_modules/
 .next/
 .tools/
 *.log
-!database/scripts/tictax_execution.log
+!database/tictax_execution.log
 .env
-.env.local
-OracleXE*.zip
-setup-oracle.log
+.env*.local

@@ -41,6 +41,7 @@ export async function ajouterTransaction(formData: FormData) {
   const session = await sessionOuLogin();
   try {
     await withDb(session.user, session.password, async (conn) => {
+      // on prend le type (revenu ou dépense) depuis la catégorie
       const categorie = Number(formData.get("categorie"));
       const cat = await conn.execute<{ TYPE_CATEGORIE: string }>(
         "SELECT type_categorie FROM categories WHERE id_categorie = :id",

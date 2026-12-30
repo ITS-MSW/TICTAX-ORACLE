@@ -3,6 +3,7 @@ import { randomBytes } from "crypto";
 
 type Session = { user: string; password: string };
 
+// les sessions disparaissent si on redémarre le serveur
 const sessions = new Map<string, Session>();
 
 export async function getSession(): Promise<Session | null> {

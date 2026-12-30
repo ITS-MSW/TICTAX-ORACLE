@@ -1,23 +1,6 @@
-/*
- * CODE-STILL design system.
- *
- * This file is the single source of truth for every design token:
- * color, type, radius, shadow, motion and density. Components only use
- * these tokens through Tailwind utilities. Change a value here and the
- * whole library follows. Never hard-code a color in a component.
- *
- * 1. Tailwind + variants
- * 2. Theme mapping (tokens -> Tailwind utilities)
- * 3. Light theme
- * 4. Dark theme
- * 5. Accent themes (data-accent)
- * 6. Density (data-density)
- * 7. Base layer, surface patterns and component recipes
- * 8. Motion preferences
- */
 
-/* UI SDK declares its cascade layer first, so everything below wins. */
 @import "tailwindcss";
+/* styles généraux du site */
 
 :root {
   --font-sans: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
@@ -26,17 +9,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ------------------------------------------------------------------ */
-/* 2. Theme mapping */
-/* ------------------------------------------------------------------ */
-
 @theme inline {
- /* Type */
  --font-sans: var(--font-sans);
  --font-heading: var(--font-sans);
  --font-mono: var(--font-mono);
 
- /* Surfaces */
  --color-sunken: var(--sunken);
  --color-selected: var(--selected);
  --color-brand-ink: var(--brand-ink);
@@ -52,7 +29,6 @@
  --color-raised: var(--raised);
  --color-overlay: var(--overlay);
 
- /* Actions */
  --color-primary: var(--primary);
  --color-primary-foreground: var(--primary-foreground);
  --color-secondary: var(--secondary);
@@ -61,18 +37,15 @@
  --color-accent-foreground: var(--accent-foreground);
  --color-highlight: var(--highlight);
 
- /* Text */
  --color-muted: var(--muted);
  --color-muted-foreground: var(--muted-foreground);
  --color-subtle-foreground: var(--subtle-foreground);
 
- /* Lines */
  --color-border: var(--border);
  --color-border-strong: var(--border-strong);
  --color-input: var(--input);
  --color-ring: var(--ring);
 
- /* Feedback */
  --color-destructive: var(--destructive);
  --color-destructive-foreground: var(--destructive-foreground);
  --color-info: var(--info);
@@ -82,7 +55,6 @@
  --color-warning: var(--warning);
  --color-warning-foreground: var(--warning-foreground);
 
- /* Status hues: dotted pills, tags, calendar events, kanban dots */
  --color-status-gray: var(--status-gray);
  --color-status-blue: var(--status-blue);
  --color-status-green: var(--status-green);
@@ -93,7 +65,6 @@
  --color-status-pink: var(--status-pink);
  --color-status-teal: var(--status-teal);
 
- /* Sidebar */
  --color-sidebar: var(--sidebar);
  --color-sidebar-foreground: var(--sidebar-foreground);
  --color-sidebar-primary: var(--sidebar-primary);
@@ -103,12 +74,10 @@
  --color-sidebar-border: var(--sidebar-border);
  --color-sidebar-ring: var(--sidebar-ring);
 
- /* Code */
  --color-code: var(--code);
  --color-code-foreground: var(--code-foreground);
  --color-code-highlight: var(--code-highlight);
 
- /* Charts (bklit reads --chart-* directly; these add utilities) */
  --color-chart-1: var(--chart-1);
  --color-chart-2: var(--chart-2);
  --color-chart-3: var(--chart-3);
@@ -131,7 +100,6 @@
  --color-legend-muted-foreground: var(--legend-muted-foreground);
  --color-legend-track: var(--legend-track);
 
- /* Radius */
  --radius-xs: calc(var(--radius) - 6px);
  --radius-sm: calc(var(--radius) - 4px);
  --radius-md: calc(var(--radius) - 2px);
@@ -139,7 +107,6 @@
  --radius-xl: calc(var(--radius) + 4px);
  --radius-2xl: calc(var(--radius) + 8px);
 
- /* Shadows: soft, layered, never muddy */
  --shadow-xs: var(--shadow-edge), 0 1px 2px var(--shadow-color-soft);
  --shadow-sm: var(--shadow-edge), 0 1px 2px var(--shadow-color-soft), 0 1px 3px var(--shadow-color-faint);
  --shadow-md: var(--shadow-edge), 0 2px 4px var(--shadow-color-faint), 0 4px 12px var(--shadow-color-soft);
@@ -147,13 +114,11 @@
  --shadow-xl: var(--shadow-edge), 0 8px 16px var(--shadow-color-faint), 0 24px 64px var(--shadow-color-soft);
  --shadow-float: 0 0 0 1px var(--border), 0 12px 40px -8px var(--shadow-color-strong);
 
- /* Motion: strong custom curves (Emil Kowalski) */
  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
  --ease-standard: ease;
 
- /* Every bare `transition-*` utility uses the strong ease-out */
  --default-transition-duration: 150ms;
  --default-transition-timing-function: var(--ease-out);
 
@@ -171,7 +136,6 @@
  --animate-sign-draw: sign-draw 1ms both;
  --animate-let-go: let-go var(--duration-panel) var(--ease-out) both;
 
- /* Type scale: back-office density (13px UI text) */
  --text-2xs: 0.6875rem;
  --text-2xs--line-height: 1rem;
  --text-xs: 0.75rem;
@@ -232,7 +196,6 @@
  }
  }
 
- /* A field that refuses input: a short, damped shake. */
  @keyframes nudge {
  20% {
  translate: -3px 0;
@@ -245,7 +208,6 @@
  }
  }
 
- /* A character that lands in a slot from above, like a pasted code. */
  @keyframes drop {
  from {
  opacity: 0;
@@ -253,21 +215,18 @@
  }
  }
 
- /* Freshly accepted text: starts in the accent, settles to body ink. */
  @keyframes ink-dry {
  from {
  color: var(--color-primary);
  }
  }
 
- /* One segment of a signature replay: hidden until its turn. */
  @keyframes sign-draw {
  from {
  opacity: 0;
  }
  }
 
- /* A lasso or brush that has done its job fades and loosens. */
  @keyframes let-go {
  to {
  opacity: 0;
@@ -281,34 +240,20 @@
  }
 }
 
-/* ------------------------------------------------------------------ */
-/* 3. Light theme */
-/* ------------------------------------------------------------------ */
-
 :root {
  --radius: 0.625rem;
 
- /* Motion durations */
  --duration-instant: 100ms;
  --duration-fast: 150ms;
  --duration-base: 200ms;
  --duration-slow: 300ms;
  --duration-panel: 400ms;
 
- /* Brand: MSW playbook. Everything below derives from these four. */
- --brand-ink: oklch(0.187 0.012 300.4); /* #141218 */
- --brand-ivory: oklch(0.962 0.009 84.6); /* #F5F2EC */
- --brand-violet: oklch(0.518 0.271 289.2); /* #7024F5 */
- --brand-lavender: oklch(0.873 0.073 299.8); /* #DCCBFF */
+ --brand-ink: oklch(0.187 0.012 300.4);
+ --brand-ivory: oklch(0.962 0.009 84.6);
+ --brand-violet: oklch(0.518 0.271 289.2);
+ --brand-lavender: oklch(0.873 0.073 299.8);
 
- /* Surfaces, from the back to the front. Each layer is one clear step
- from the next, so a component never melts into what's behind it.
- stage the preview canvas, a shade below the page
- background the page
- sunken wells inside a panel: inputs, kbd keys, tracks
- card raised panels, cards, tables
- popover floating layers: menus, dialogs, toasts */
- /* The light page: very near white, any tint leaning to the violet, never warm. */
  --paper: oklch(0.986 0.0035 295);
  --stage: color-mix(in oklab, var(--brand-ink) 3%, var(--paper));
  --stage-glow: white;
@@ -343,12 +288,9 @@
  --input: color-mix(in oklab, var(--brand-ink) 24%, transparent);
  --ring: var(--brand-violet);
 
- /* Duotone icons: the plate behind the line */
  --icon-tone: currentColor;
  --icon-tone-opacity: 0.28;
 
- /* Feedback, tuned to sit beside violet. *-foreground is text on the
- page; the plain token is for fills and dots. */
  --destructive: oklch(0.585 0.215 22);
  --destructive-foreground: oklch(0.5 0.19 22);
  --info: oklch(0.6 0.15 252);
@@ -368,7 +310,6 @@
  --status-pink: oklch(0.63 0.2 350);
  --status-teal: oklch(0.6 0.11 190);
 
- /* The app's navigation sits one step behind the page, so the content reads as its own raised pane. */
  --sidebar: color-mix(in oklab, var(--brand-ink) 6%, var(--paper));
  --sidebar-foreground: var(--subtle-foreground);
  --sidebar-primary: var(--primary);
@@ -382,17 +323,14 @@
  --code-foreground: var(--foreground);
  --code-highlight: var(--accent);
 
- /* Elevation. Light theme lifts with soft shadows; the edge is empty. */
  --shadow-edge: 0 0 #0000;
  --shadow-color-faint: oklch(0.187 0.012 300.4 / 0.04);
  --shadow-color-soft: oklch(0.187 0.012 300.4 / 0.08);
  --shadow-color-strong: oklch(0.187 0.012 300.4 / 0.18);
 
- /* Gradient avatars: hue comes from the name, the rest from here */
  --avatar-lightness: 0.8;
  --avatar-chroma: 0.13;
 
- /* Focus charts: every series in ink, violet only on the one in focus */
  --chart-focus: var(--brand-violet);
  --chart-focus-wash: color-mix(in oklab, var(--brand-violet) 16%, transparent);
  --chart-ink-1: color-mix(in oklab, var(--brand-ink) 58%, transparent);
@@ -400,8 +338,6 @@
  --chart-ink-3: color-mix(in oklab, var(--brand-ink) 14%, transparent);
  --chart-event: color-mix(in oklab, var(--brand-violet) 7%, transparent);
 
- /* Charts (bklit) */
- /* Chart series lead with violet, then spread around the wheel. */
  --chart-1: var(--brand-violet);
  --chart-2: oklch(0.66 0.12 190);
  --chart-3: oklch(0.75 0.15 72);
@@ -443,14 +379,9 @@
  --legend-muted-foreground: var(--muted-foreground);
  --legend-track: var(--accent);
 
- /* Density */
  --row-height: 2.25rem;
  --nav-item-height: 1.75rem;
 }
-
-/* ------------------------------------------------------------------ */
-/* 4. Dark theme: warm near-black (Gr8r Studio) */
-/* ------------------------------------------------------------------ */
 
 .dark {
  --stage: color-mix(in oklab, var(--background) 97%, white);
@@ -501,8 +432,6 @@
  --status-pink: oklch(0.72 0.16 350);
  --status-teal: oklch(0.72 0.1 190);
 
- /* Elevation. Dark theme lifts with a lighter top edge, since shadows
- barely show on a dark page. */
  --shadow-edge: inset 0 1px 0 oklch(1 0 0 / 0.06);
  --shadow-color-faint: oklch(0 0 0 / 0.24);
  --shadow-color-soft: oklch(0 0 0 / 0.36);
@@ -525,12 +454,6 @@
  --chart-segment-background: oklch(0.41 0.013 300 / 0.25);
  --chart-segment-line: oklch(1 0 0 / 0.25);
 }
-
-/* ------------------------------------------------------------------ */
-/* 5. Accent themes: <html data-accent="blue"> */
-/* Brand violet is the default. An accent recolors primary actions, */
-/* focus rings, selection and the first chart series in both modes. */
-/* ------------------------------------------------------------------ */
 
 [data-accent] {
  --primary: oklch(var(--accent-l) var(--accent-c) var(--accent-h));
@@ -570,18 +493,10 @@
  --accent-h: 190;
 }
 
-/* ------------------------------------------------------------------ */
-/* 6. Density: <html data-density="compact"> */
-/* ------------------------------------------------------------------ */
-
 [data-density="compact"] {
  --row-height: 1.875rem;
  --nav-item-height: 1.5rem;
 }
-
-/* ------------------------------------------------------------------ */
-/* 7. Base layer */
-/* ------------------------------------------------------------------ */
 
 @layer base {
  * {
@@ -607,8 +522,6 @@
  font-family: var(--font-mono);
  }
 
- /* Keyline duotone icons draw their plate with fill-opacity. The plate
- follows --icon-tone, so a theme can tint it. */
  svg[data-icon] [fill-opacity] {
  fill: var(--icon-tone);
  fill-opacity: var(--icon-tone-opacity);
@@ -618,9 +531,6 @@
  background-color: var(--selection);
  }
 
- /* Scrollbars: a hairline thumb on no track, everywhere. Sidebars and
- nav rails hide theirs. WebKit and Blink read the pseudo-elements;
- Firefox, which has none, gets the standard properties. */
  ::-webkit-scrollbar {
  width: 6px;
  height: 6px;
@@ -651,7 +561,6 @@
  display: none;
  }
 
- /* Shiki dual themes for the code viewer */
  .shiki,
  .shiki span {
  color: var(--shiki-light);
@@ -664,19 +573,12 @@
  }
 }
 
-/* ------------------------------------------------------------------ */
-/* 7b. Surface patterns */
-/* ------------------------------------------------------------------ */
-
-/* Dotted canvas behind whiteboards and wizard panes: texture, not pattern */
 @utility bg-dots {
  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 11%, transparent) 1px, transparent 1px);
  background-size: 16px 16px;
  background-position: center;
 }
 
-/* The preview stage: a calm surface with a soft light from above and a
- faint dot grid, so the component is the brightest thing on it. */
 @utility stage {
  background-color: var(--stage);
  background-image:
@@ -688,7 +590,6 @@
  background-position: center;
 }
 
-/* Soft pastel wash on wizard preview panes */
 @utility bg-aurora {
  background-color: var(--raised);
  background-image:
@@ -697,8 +598,6 @@
  radial-gradient(60% 60% at 100% 100%, color-mix(in oklab, var(--status-violet) 10%, transparent), transparent);
 }
 
-/* Gradient avatars and logos. The element sets --h1, --h2, --h3 (hues
- from the name); lightness and chroma come from the theme. */
 @utility bg-gradient-avatar {
  --avatar-a: oklch(calc(var(--avatar-lightness) + 0.1) var(--avatar-chroma) var(--h1));
  --avatar-b: oklch(var(--avatar-lightness) var(--avatar-chroma) var(--h2));
@@ -709,7 +608,6 @@
  linear-gradient(135deg, var(--avatar-b), var(--avatar-c));
 }
 
-/* Hides the scrollbar but keeps scrolling (tab rows, chip rows) */
 @utility scrollbar-none {
  scrollbar-width: none;
  &::-webkit-scrollbar {
@@ -717,11 +615,6 @@
  }
 }
 
-/* ------------------------------------------------------------------ */
-/* 7c. Component recipes: shared by every primitive in components/base */
-/* ------------------------------------------------------------------ */
-
-/* Keyboard focus ring. Pointer focus shows nothing. */
 @utility focus-ring {
  outline: none;
  &:focus-visible {
@@ -731,7 +624,6 @@
  }
 }
 
-/* Floating surface: menus, selects, popovers, tooltips' bigger cousins */
 @utility surface-popup {
  border: 1px solid var(--border);
  border-radius: var(--radius-lg);
@@ -740,8 +632,6 @@
  box-shadow: var(--shadow-lg);
 }
 
-/* Enter and exit for anything that pops from an anchor. Scale never
- starts from 0, and it grows from the anchor's side. */
 @utility motion-popup {
  transform-origin: var(--transform-origin, center);
  transition-property: opacity, scale;
@@ -763,7 +653,6 @@
  }
 }
 
-/* Backdrop behind dialogs and sheets */
 @utility motion-backdrop {
  background-color: var(--overlay);
  transition: opacity var(--duration-base) var(--ease-out);
@@ -773,7 +662,6 @@
  }
 }
 
-/* A row inside a menu, select, combobox or command list */
 @utility item-row {
  display: flex;
  min-height: 1.75rem;
@@ -801,9 +689,6 @@
  }
 }
 
-/* Toast stack. UI SDK measures the toasts and sets --toast-index,
- --toast-height, --toast-front-height and --toast-offset; this places
- them: stacked and scaled back at rest, spread out on hover. */
 @utility toast-region {
  --toast-dir: -1;
  --toast-gap: 0.625rem;
@@ -885,7 +770,6 @@
  }
 }
 
-/* Text-like control shell: inputs, select triggers, textareas */
 @utility field-control {
  border: 1px solid var(--input);
  border-radius: var(--radius-md);
@@ -912,21 +796,13 @@
  }
 }
 
-/* Theme switch: useToggleTheme wraps it in a view transition, so the old
- and new page crossfade as two pictures. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
  animation-duration: var(--duration-base);
  animation-timing-function: var(--ease-out);
 }
 
-/* ------------------------------------------------------------------ */
-/* 8. Motion preferences: fewer and gentler, never broken */
-/* ------------------------------------------------------------------ */
-
 @media (prefers-reduced-motion: reduce) {
- /* Movement goes, opacity fades stay. Components add motion-reduce:
- variants where they translate or scale. */
  :where(
  .animate-toast-success-odd,
  .animate-toast-success-even,
